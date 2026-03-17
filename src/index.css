@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Retro pixel game dark theme */
+    --background: 222 47% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Golden yellow - main CTA color */
+    --primary: 45 100% 50%;
+    --primary-foreground: 222 47% 8%;
+
+    /* Darker navy for secondary elements */
+    --secondary: 222 47% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 222 30% 20%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Cyan accent for highlights */
+    --accent: 190 100% 50%;
+    --accent-foreground: 222 47% 8%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 30% 25%;
+    --input: 222 30% 20%;
+    --ring: 45 100% 50%;
+
+    --radius: 0.5rem;
+
+    /* Custom retro colors */
+    --retro-gold: 45 100% 50%;
+    --retro-cyan: 190 100% 50%;
+    --retro-green: 142 76% 50%;
+    --retro-pink: 330 100% 70%;
+    --retro-orange: 25 100% 55%;
+    --retro-navy: 222 47% 8%;
+    --retro-navy-light: 222 47% 15%;
+    
+    /* Glows */
+    --glow-gold: 0 0 20px hsl(45 100% 50% / 0.5);
+    --glow-cyan: 0 0 20px hsl(190 100% 50% / 0.5);
+    --glow-green: 0 0 20px hsl(142 76% 50% / 0.5);
+
+    --sidebar-background: 222 47% 10%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 45 100% 50%;
+    --sidebar-primary-foreground: 222 47% 8%;
+    --sidebar-accent: 222 47% 18%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 222 30% 25%;
+    --sidebar-ring: 45 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'VT323', monospace;
+    image-rendering: pixelated;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-pixel {
+    font-family: 'Press Start 2P', cursive;
+  }
+}
+
+@layer components {
+  .pixel-border {
+    border: 4px solid;
+    border-image: linear-gradient(
+      to right,
+      hsl(var(--border)) 0%,
+      hsl(var(--border)) 100%
+    ) 1;
+    box-shadow: 
+      4px 4px 0 hsl(var(--background)),
+      -4px -4px 0 hsl(var(--background));
+  }
+
+  .pixel-btn {
+    @apply px-6 py-3 font-pixel text-sm uppercase tracking-wider;
+    @apply transition-all duration-150;
+    border: 4px solid transparent;
+    box-shadow: 
+      4px 4px 0 hsl(var(--foreground) / 0.2);
+  }
+
+  .pixel-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 
+      2px 2px 0 hsl(var(--foreground) / 0.2);
+  }
+
+  .pixel-btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+  }
+
+  .glow-gold {
+    box-shadow: var(--glow-gold);
+  }
+
+  .glow-cyan {
+    box-shadow: var(--glow-cyan);
+  }
+
+  .glow-green {
+    box-shadow: var(--glow-green);
+  }
+
+  .text-glow-gold {
+    text-shadow: 0 0 10px hsl(45 100% 50% / 0.8);
+  }
+
+  .text-glow-cyan {
+    text-shadow: 0 0 10px hsl(190 100% 50% / 0.8);
+  }
+
+  .retro-card {
+    @apply bg-card rounded-lg border-2 border-border;
+    box-shadow: 
+      0 4px 0 hsl(var(--border)),
+      0 8px 20px hsl(var(--background) / 0.5);
+  }
+
+  .progress-bar-retro {
+    @apply h-3 rounded-full overflow-hidden;
+    background: hsl(var(--muted));
+  }
+
+  .progress-bar-retro .progress-fill {
+    @apply h-full rounded-full transition-all duration-500;
+    background: linear-gradient(
+      90deg,
+      hsl(var(--retro-green)) 0%,
+      hsl(var(--retro-cyan)) 100%
+    );
+  }
+
+  /* Starfield background */
+  .starfield {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .starfield::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+      radial-gradient(2px 2px at 20px 30px, hsl(var(--foreground) / 0.3), transparent),
+      radial-gradient(2px 2px at 40px 70px, hsl(var(--foreground) / 0.2), transparent),
+      radial-gradient(1px 1px at 90px 40px, hsl(var(--foreground) / 0.4), transparent),
+      radial-gradient(2px 2px at 130px 80px, hsl(var(--foreground) / 0.2), transparent),
+      radial-gradient(1px 1px at 160px 120px, hsl(var(--foreground) / 0.3), transparent);
+    background-size: 200px 200px;
+    animation: twinkle 4s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  @keyframes twinkle {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px hsl(45 100% 50% / 0.3); }
+    50% { box-shadow: 0 0 40px hsl(45 100% 50% / 0.6); }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+  }
+
+  @keyframes damage-flash {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(2) saturate(0); }
+  }
+
+  @keyframes grow-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-shake {
+    animation: shake 0.5s ease-in-out;
+  }
+
+  .animate-damage {
+    animation: damage-flash 0.3s ease-out;
+  }
+
+  .animate-grow {
+    animation: grow-pulse 0.5s ease-out;
+  }
+
+  /* Pixel art image rendering */
+  .pixel-art {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+  }
+}
+
+@layer utilities {
+  .font-pixel {
+    font-family: 'Press Start 2P', cursive;
+  }
+
+  .font-retro {
+    font-family: 'VT323', monospace;
+  }
+
+  .text-shadow-pixel {
+    text-shadow: 
+      2px 2px 0 hsl(var(--background)),
+      -2px -2px 0 hsl(var(--background)),
+      2px -2px 0 hsl(var(--background)),
+      -2px 2px 0 hsl(var(--background));
+  }
+}
